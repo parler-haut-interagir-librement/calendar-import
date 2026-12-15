@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1889c995590d56b062f4899bf05d68663a579dd2870f2d35e03fcd782e8814c4 -->
+<!-- phil-dev source-sha256=c1f0751abc46f7dc92f2f8b81727df4451490bf695439a1fd18d37974f6bd9cc -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,23 @@
 Tous les changements notables de `phil/calendar-import` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-15
+
+### Ajouté
+
+- `IcsUrlSource::create()` prend `resolve`, des adresses fixées pour des noms d'hôte, que `SafeHttpClient` vérifie
+  toujours contre les réseaux privés.
+
+### Modifié
+
+- Accepte `phil/url` 0.2, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.6.
+
+### Sécurité
+
+- Exige `phil/safe-http` 0.5.0-alpha, publiée en même temps que cette version avec ses correctifs de sécurité
+  (identifiants gardés sur la première origine d'une redirection, résolution du nom bornée par le délai) ; les versions
+  antérieures ne sont plus acceptées. Un hôte sans adresse échoue maintenant comme injoignable plutôt que refusé.
 
 ## 0.1.4-alpha - 2026-12-11
 
