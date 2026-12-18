@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1530c3763255684e48f5ce6199f69e5ed5666f121d2dd46f46be2bec3a893004 -->
+<!-- phil-dev source-sha256=0ca487af5a7500cd947636a42ce9249da211c3482b9ef1ace30815e667dbe3be -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,12 @@
 Tous les changements notables de `phil/calendar-import` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.2-alpha - 2026-12-18
+
+### Modifié
+
+- Accepte `phil/url` 0.3, la version mineure qu'ouvre sa branche principale, ainsi que 0.1.6 et 0.2.
 
 ## 0.2.1-alpha - 2026-12-16
 
