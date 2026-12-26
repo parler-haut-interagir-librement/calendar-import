@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=799006ef48f1744997ab587d1a019a40faf2b63fa2c5a2e987616c5e8a3f16c5 -->
+<!-- phil-dev source-sha256=3f8b9230285c3d619cbecf4a26a45f91de45a23c4ba74e205a4d6810a05e485b -->
 # Référence
 
 Chaque type public du paquet, avec son rôle. Les noms sont relatifs à `Phil\CalendarImport`. Les types marqués
@@ -10,8 +10,8 @@ Chaque type public du paquet, avec son rôle. Les noms sont relatifs à `Phil\Ca
 | Type | Genre | Rôle |
 |---|---|---|
 | `ICalendar\ICalendarReader` | `final readonly class` | `read(string $text, ?DateTimeZone $zone = null): ReadResult` ; lance `UnreadableCalendar`. |
-| `ICalendar\ReaderLimits` | `final readonly class` | Les bornes : `bytes`, `events`, `lineBytes`, `depth`, `components`, avec leurs constantes `MAX_*`. |
-| `ICalendar\Limit` | `enum` | La borne qu'un texte a dépassée : `Bytes`, `Events`, `LineBytes`, `Depth`, `Components` ; `describe()`. |
+| `ICalendar\ReaderLimits` | `final readonly class` | Les bornes : `bytes`, `events`, `lineBytes`, `depth`, `components`, `lines`, avec leurs constantes `MAX_*`. |
+| `ICalendar\Limit` | `enum` | La borne qu'un texte a dépassée : `Bytes`, `Events`, `LineBytes`, `Depth`, `Components`, `Lines` ; `describe()`. |
 | `ICalendar\ReadResult` | `final readonly class` | `events` (liste de `SourceEvent`), `rejected` (liste de `RejectedEvent`), `name`. |
 | `ICalendar\RejectedEvent` | `final readonly class` | Un événement refusé seul : `uid` et `key` quand ils sont connus, `reason`, `message`. |
 | `ICalendar\Rejection` | `enum` | Pourquoi un événement a été refusé ; voir [Lire de l'iCalendar](reading.md#un-seul-événement). |
@@ -37,9 +37,9 @@ Chaque type public du paquet, avec son rôle. Les noms sont relatifs à `Phil\Ca
 | `State\Snapshot` | `final readonly class` | `takenAt` et les `versions` par clé ; `compare()`, `toArray()`, `fromArray()`. |
 | `State\SnapshotDiff` | `final readonly class` | `added`, `changed`, `removed` ; `reason()`, `fieldsOf()`, `isEmpty()`. |
 | `State\ChangeReason` | `enum` | `Sequence`, `LastModified`, `Content`. |
-| `State\SourceState` | `final readonly class` | L'état d'une source entre deux lectures ; `succeeded()`, `notModified()`, `failed()`, `isFailing()`. |
+| `State\SourceState` | `final readonly class` | L'état d'une source entre deux lectures ; `succeeded()`, `notModified()`, `failed()`, `isFailing()` ; `version`. |
 | `State\SourceFailure` | `final readonly class` | `kind`, `message`, `at`, `status`. |
-| `State\SourceStateStore` | interface | `load(string $sourceId): ?SourceState`, `save(SourceState $state): void`. |
+| `State\SourceStateStore` | interface | `load(string $sourceId): ?SourceState`, `save(SourceState $state): bool`. |
 | `State\RefreshPolicy` | `final readonly class` | `interval`, `retry`, `backoff` ; `nextAt()`, `isDue()`. |
 
 ## Importer
@@ -47,7 +47,7 @@ Chaque type public du paquet, avec son rôle. Les noms sont relatifs à `Phil\Ca
 | Type | Genre | Rôle |
 |---|---|---|
 | `CalendarImporter` | `final readonly class` | `refresh(CalendarSource $source): ImportOutcome`, `refreshDue(iterable $sources): list<ImportOutcome>`. |
-| `ImportOutcome` | `final readonly class` | `read`, `state`, `changes`, `drafts`, `rejected` ; `isFailure()`, `changesOf()`. |
+| `ImportOutcome` | `final readonly class` | `read`, `state`, `changes`, `drafts`, `rejected`, `superseded` ; `isFailure()`, `changesOf()`. |
 | `Change` | `final readonly class` | `kind`, `key`, `draft`, `reason`, `conflicts`. |
 | `ChangeKind` | `enum` | `Added`, `Changed`, `Removed`. |
 | `ImportedDraft` | `final readonly class` | Un brouillon neutre, marqué de sa source, de sa clé et de son UID ; `of()`, `isCancelled()`. |

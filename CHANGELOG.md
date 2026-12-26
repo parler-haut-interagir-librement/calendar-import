@@ -6,6 +6,31 @@ All notable changes to `phil/calendar-import` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-26
+
+**To do when upgrading**: make your `SourceStateStore` keep `SourceState::$version` and return whether it saved, as
+[Extension points](doc/extension-points.md#keeping-the-state-of-a-source) shows; the states already kept are at 0.
+
+### Changed
+
+- Accepts `phil/safe-http` 0.6, the minor version its main branch opens, as well as 0.5.1.
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
+### Security
+
+- **Break.** Of two refreshes of a source at the same moment, the slower one replaced the snapshot of the faster one with
+  an older read, and both announced the same changes, which an application wrote twice. `SourceState` has a `version`,
+  and `SourceStateStore::save()` returns a `bool`: it writes only over the version the state was made from. The refresh
+  that finds another one saved first gives an `ImportOutcome` that is `superseded`, without a change or a draft, with the
+  state kept.
+- Every line of a text was read before a bound on what it holds applied: 1 MB of short lines took 75 MB of memory. Lines
+  are now read one at a time, and `ReaderLimits` gains `lines`, 200,000 by default and 5,000,000 at most, named by
+  `Limit::Lines`. An application that raised `events` raises `lines` with it. The first error of a text is now the first
+  one in its order, whether a bound or a mistake (audit P-33).
+- A `TZID` the reader does not know was looked up again at each event that names it, once for each of its segments, up to
+  255 of them. It is now looked up once, and only its last three segments are tried, as many as the longest IANA name
+  has (audit P-78).
+
 ## 0.2.3-alpha - 2026-12-22
 
 ### Fixed

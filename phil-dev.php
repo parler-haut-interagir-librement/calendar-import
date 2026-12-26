@@ -8,7 +8,7 @@ declare(strict_types=1);
  */
 return [
     'paths' => ['src', 'tests'],
-    'docs' => ['public' => true, 'translations' => 'blocking', 'words' => ['dépublie', 'déséchappé', 'déséchappée']],
+    'docs' => ['public' => true, 'translations' => 'blocking', 'words' => ['dépublie', 'déséchappé', 'déséchappée', 'déséchappés']],
     'phpstan' => [
         // The fuzz targets run inside nikic/php-fuzzer, which gives them `$config`; PHPStan knows neither.
         'excludePaths' => ['tests/Fuzz/*'],
@@ -48,14 +48,9 @@ return [
                     '.*return \\$late > \\$early \\? \\$event : \\$first;.*',
                 ],
             ],
-            // The zones of a TZID are kept for the rest of the read only to spare the work: resolving one again gives the
-            // same zone.
-            'AssignCoalesce' => [
-                'ignoreSourceCodeByRegex' => ['.*return \\$this->resolved\\[\\$tzid\\] \\?\\?= \\$this->find\\(\\$tzid\\);.*'],
-            ],
             // One step more reads the empty name, which no zone has.
             'LessThan' => [
-                'ignoreSourceCodeByRegex' => ['.*for \\(\\$from = 1, \\$count = \\\\count\\(\\$segments\\); \\$from < \\$count .*'],
+                'ignoreSourceCodeByRegex' => ['.*for \\(\\$count = \\\\count\\(\\$segments\\), .*; \\$from < \\$count .*'],
             ],
             // The offsets are the keys of the array; what they hold is never read.
             'TrueValue' => [
@@ -64,6 +59,8 @@ return [
             // The power only stays an integer: the shortest retry doubled 14 times already passes the longest backoff.
             'DecrementInteger' => [
                 'ignoreSourceCodeByRegex' => [
+                    // One step earlier tries the whole name again, already known to be no IANA name.
+                    '.*\\$from = max\\(1, \\$count - self::SEGMENTS\\);.*',
                     '.*min\\(\\$this->backoff, \\$this->retry \\* 2 \\*\\* min\\(20, .*',
                     // PHP reads an offset written with its seconds, +hhmm00, as +hhmm: the whole match is the same zone.
                     '.*return new DateTimeZone\\(\\$match\\[1\\]\\);.*',

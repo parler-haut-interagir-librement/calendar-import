@@ -17,12 +17,13 @@
         "ext-intl": "*",
         "ext-mbstring": "*",
         "phil/recurrence": "^0.1@dev",
-        "phil/safe-http": "^0.5.1@dev",
+        "phil/safe-http": "^0.5.1@dev || ^0.6@dev",
         "phil/url": "^0.1.6@dev || ^0.2@dev || ^0.3@dev",
         "psr/clock": "^1.0",
         "symfony/http-client-contracts": "^3.8"
     },
     "require-dev": {
+        "phil/bench": "^0.1@dev",
         "phpunit/phpunit": "^13.4",
         "symfony/clock": "^8.2",
         "symfony/http-client": "^8.2.2"
@@ -48,7 +49,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
         }
     }
 }

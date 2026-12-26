@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=2667513944e8e5a4ed5dd4dc40a095eacca936164dc88d2b0818dd7e155b8629 -->
+<!-- phil-dev source-sha256=3f0d878502650be477ab2719e9edfbda3d767234843aeb471af5cbb4606f6191 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,32 @@
 Tous les changements notables de `phil/calendar-import` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-26
+
+**À faire en mettant à niveau** : faites garder `SourceState::$version` à votre `SourceStateStore` et faites-lui dire
+s'il a enregistré, comme le montrent les [Points d'extension](doc/fr/extension-points.md#garder-létat-dune-source) ; les
+états déjà gardés sont à 0.
+
+### Modifié
+
+- Accepte `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.1.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Sécurité
+
+- **Rupture.** De deux rafraîchissements d'une source au même moment, le plus lent remplaçait l'instantané du plus rapide
+  par une lecture plus ancienne, et les deux annonçaient les mêmes changements, qu'une application écrivait deux fois.
+  `SourceState` a une `version`, et `SourceStateStore::save()` rend un `bool` : il n'écrit que par-dessus la version dont
+  l'état est issu. Le rafraîchissement qui en trouve un autre enregistré avant lui donne un `ImportOutcome` qui est
+  `superseded`, sans changement ni brouillon, avec l'état gardé.
+- Chaque ligne d'un texte était lue avant qu'une borne sur son contenu s'applique : 1 Mo de lignes courtes prenait 75 Mo
+  de mémoire. Les lignes sont maintenant lues une à la fois, et `ReaderLimits` gagne `lines`, 200 000 par défaut et
+  5 000 000 au plus, nommée par `Limit::Lines`. Une application qui a relevé `events` relève `lines` aussi. La première
+  erreur d'un texte est maintenant la première dans son ordre, borne ou faute (audit P-33).
+- Un `TZID` que le lecteur ne connaît pas était cherché de nouveau à chaque événement qui le nomme, une fois pour chacun
+  de ses segments, jusqu'à 255. Il est maintenant cherché une seule fois, et seuls ses trois derniers segments sont
+  essayés, autant qu'en a le plus long nom IANA (audit P-78).
 
 ## 0.2.3-alpha - 2026-12-22
 
